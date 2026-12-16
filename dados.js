@@ -1,0 +1,124 @@
+/*
+  TUDO QUE MUDA NO SITE FICA NESTE ARQUIVO.
+  Edite, salve e recarregue a página.
+
+  Comissão: quando o AliExpress Portals aprovar seu cadastro, gere o link de
+  cada peça no painel e cole em "afiliado". O botão passa a usar esse link e o
+  aviso de publicidade aparece sozinho. Com "afiliado" vazio, vale o "link".
+
+  "comprado" só existe quando o anúncio do site não é o mesmo em que eu comprei
+  a peça. Guarda o endereço original e faz aparecer o aviso de equivalente.
+*/
+
+const PROJETO = {
+  // De 0 a 100. É o "carregando..." do vídeo.
+  montagem: 0,
+
+  // Cole o endereço completo do perfil. Rede vazia não aparece no site.
+  redes: {
+    TikTok: "",
+    Instagram: "",
+    YouTube: "",
+  },
+};
+
+const PECAS = [
+  {
+    papel: "Rosto",
+    nome: "Tela redonda de 2,1″ (GC9B72, 360×360)",
+    foto: "fotos/tela.jpg",
+    alt: "Verso azul da tela redonda, com o nome do chip GC9B72 impresso",
+    texto: "É onde os olhos vão aparecer. Os pinos vêm soltos, então precisa soldar.",
+    opcao: "",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005012548806421.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c2vg2vIt",
+  },
+  {
+    papel: "Cérebro",
+    nome: "Placa ESP32-S3 N16R8",
+    foto: "fotos/esp32.jpg",
+    alt: "Placa preta ESP32-S3 com duas entradas USB-C na palma da mão",
+    texto: "Controla todas as outras peças e conecta o robô ao Wi-Fi.",
+    opcao: "N16R8 welding",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005013633322406.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c4FAIyzL",
+    comprado: "https://pt.aliexpress.com/item/1005009330328373.html",
+  },
+  {
+    papel: "Ouvido",
+    nome: "Microfone INMP441",
+    foto: "fotos/microfone.jpg",
+    alt: "Microfone redondo minúsculo ao lado de uma barra de pinos amarela",
+    texto: "Capta o que eu falo. Também vem com os pinos soltos para soldar.",
+    opcao: "",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005010798450348.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c3x0Tr6p",
+  },
+  {
+    papel: "Voz",
+    nome: "Alto-falante 3525, 4 Ω e 3 W",
+    foto: "fotos/alto-falante.jpg",
+    alt: "Alto-falante retangular branco e preto com fio vermelho e preto",
+    texto: "Por onde ele responde. O anúncio tem vários modelos: o meu é o branco.",
+    opcao: "3525 4ohm 3W-2.0port",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005005699690954.html",
+    afiliado: "",
+  },
+  {
+    papel: "Pulmão",
+    nome: "Amplificador MAX98357A",
+    foto: "fotos/amplificador.jpg",
+    alt: "Plaquinha roxa do amplificador com conector verde de parafuso",
+    texto: "Dá força ao som. Fica entre a placa e o alto-falante, que não funciona direto nela.",
+    opcao: "1Pcs MAX98357-1",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005009601886478.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c3oZP7zr",
+    comprado: "https://pt.aliexpress.com/item/1005007629020891.html",
+  },
+  {
+    papel: "Esqueleto",
+    nome: "Protoboard de 830 furos",
+    foto: "fotos/protoboard.jpg",
+    alt: "Duas protoboards brancas na mão",
+    texto: "Segura e conecta as peças. Duas lado a lado dão espaço para a placa, que é larga.",
+    opcao: "830 holes white",
+    quantidade: 2,
+    link: "https://pt.aliexpress.com/item/1005012141258503.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c3UoshkH",
+  },
+  {
+    papel: "Nervos",
+    nome: "Jumpers de 15 cm",
+    foto: "fotos/jumpers.jpg",
+    alt: "Maços de fios coloridos com pontas pretas",
+    texto: "Os fios que ligam tudo. O kit misto vem com os três tipos de ponta.",
+    opcao: "3Kinds 120Pin, 15cm",
+    quantidade: 1,
+    link: "https://pt.aliexpress.com/item/1005007791959958.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c4FYFUTn",
+    comprado: "https://pt.aliexpress.com/item/1005012169812598.html",
+  },
+];
+
+// A novidade mais recente vem primeiro.
+// "video" é opcional: cole o endereço do episódio para aparecer o link.
+const DIARIO = [
+  {
+    quando: "A seguir",
+    titulo: "Montar na protoboard",
+    texto: "Primeiro eu soldo os pinos da tela e do microfone. Depois ligo tudo e vejo se acorda.",
+    video: "",
+    futuro: true,
+  },
+  {
+    quando: "Dezembro de 2026",
+    titulo: "Episódio 1: as peças chegaram",
+    texto: "Mostrei cada peça na mesa. Por enquanto, nada está ligado em nada.",
+    video: "",
+  },
+];

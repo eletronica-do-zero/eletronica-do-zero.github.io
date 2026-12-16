@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peças do robô de mesa | Eletrônica do zero</title>
+  <meta name="description" content="A lista de peças do meu robô de mesa com IA e o diário da montagem.">
+  <meta name="theme-color" content="#082e30">
+  <meta property="og:title" content="As peças do meu robô de mesa">
+  <meta property="og:description" content="A lista completa, com links, e o diário da montagem.">
+  <meta property="og:image" content="https://eletronica-do-zero.github.io/fotos/compartilhar.jpg">
+  <meta property="og:url" content="https://eletronica-do-zero.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23082e30'/%3E%3Crect x='8' y='10' width='6' height='12' rx='3' fill='%23ffdc9c'/%3E%3Crect x='18' y='10' width='6' height='12' rx='3' fill='%23ffdc9c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="topo">
+      <div class="retrato">
+        <div class="retrato-foto">
+          <img src="fotos/rosto.jpg" width="1400" height="1400" alt="A tela redonda do robô na mão, com dois olhos acesos desenhados por cima">
+          <div class="olhos" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="apresentacao">
+        <p class="serie">Eletrônica do zero</p>
+        <h1>As peças do meu robô de mesa</h1>
+        <p>Ele vai ser um assistente de voz com IA. Eu não sei nada de eletrônica e vou montar assim mesmo. Isto é tudo que eu comprei até agora.</p>
+        <div class="montagem">
+          <span id="montagem-rotulo">Montagem</span>
+          <strong id="montagem-valor"></strong>
+          <div class="barra" role="progressbar" aria-labelledby="montagem-rotulo" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="t-pecas">
+        <h2 id="t-pecas">Lista de peças</h2>
+        <p class="aviso" id="aviso" hidden><strong>Publicidade.</strong> Os botões marcados como “link de afiliado” me rendem uma comissão se você comprar por eles, sem custo extra para você.</p>
+        <ol class="trilha" id="pecas"></ol>
+      </section>
+
+      <section aria-labelledby="t-diario">
+        <h2 id="t-diario">Diário da montagem</h2>
+        <ol class="trilha diario" id="diario"></ol>
+      </section>
+
+      <footer id="redes" hidden>
+        <h2>Acompanhe os episódios</h2>
+        <ul></ul>
+      </footer>
+    </main>
+  </div>
+  <noscript>Ative o JavaScript para ver a lista de peças.</noscript>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
