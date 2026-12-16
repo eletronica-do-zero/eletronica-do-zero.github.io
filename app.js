@@ -30,6 +30,7 @@ for (const p of PECAS) {
         botao,
         p.afiliado && el("span", { className: "marca-afiliado", textContent: "link de afiliado" }),
       ),
+      el("span", { className: "trilha-conector", ariaHidden: "true" }),
     ),
   );
 }
@@ -43,6 +44,7 @@ for (const d of DIARIO) {
       el("h3", { textContent: d.titulo }),
       el("p", { textContent: d.texto }),
       d.video && linkExterno(d.video, "Assistir ao episódio"),
+      el("span", { className: "trilha-conector", ariaHidden: "true" }),
     ),
   );
 }
@@ -52,56 +54,91 @@ $("#montagem-valor").textContent = `${PROJETO.montagem}%`;
 $(".barra").setAttribute("aria-valuenow", PROJETO.montagem);
 $(".barra i").style.width = `${PROJETO.montagem}%`;
 
-// Redes. No seu computador, um lembrete aparece enquanto faltar preencher.
-const redes = Object.entries(PROJETO.redes).filter(([, url]) => url);
-const local = ["", "localhost", "127.0.0.1"].includes(location.hostname);
-$("#redes").hidden = !redes.length && !local;
-for (const [nome, url] of redes) $("#redes ul").append(el("li", {}, linkExterno(url, nome)));
-if (!redes.length && local) {
-  $("#redes ul").append(el("li", { className: "lembrete", textContent: "Só você vê isto: preencha “redes” em dados.js para seus perfis aparecerem aqui." }));
+// Destaque do começo: o episódio mais recente, o convite e as redes.
+const episodio = DIARIO.find((d) => d.video && d.capa);
+if (episodio) {
+  $("#episodio-titulo").textContent = episodio.titulo;
+  $(".episodio-capa img").src = episodio.capa;
+  for (const a of document.querySelectorAll(".episodio-capa, .episodio .botao, .pergunta .botao")) a.href = episodio.video;
+  $("#episodio").hidden = $("#pergunta").hidden = false;
 }
+const redes = Object.entries(PROJETO.redes).filter(([, url]) => url);
+$("#seguir p").textContent = PROJETO.convite;
+for (const [nome, url] of redes) $("#seguir ul").append(el("li", {}, linkExterno(url, nome)));
+$("#seguir").hidden = !redes.length;
 
-// A trilha de cobre cresce com a rolagem e cada item surge quando ela chega nele.
+// O pulso segue a ponta do cobre e acende cada nó ao alcançá-lo.
 // "ponta" é até onde a trilha já foi desenhada, em pixels a partir do topo da página.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const itens = [...document.querySelectorAll(".trilha > li")];
-  const topo = (li) => li.getBoundingClientRect().top + scrollY;
-  let ponta = topo(itens[0]);
+const trilhas = [...document.querySelectorAll(".trilha")].filter((lista) => lista.children.length);
+if (trilhas.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const topo = (elemento) => elemento.getBoundingClientRect().top + scrollY;
+  const estilo = getComputedStyle(trilhas[0]);
+  const no = parseFloat(estilo.getPropertyValue("--trilha-no"));
+  const entrada = parseFloat(estilo.getPropertyValue("--trilha-entrada"));
+  const inicioDaTrilha = () => topo(trilhas[0]) + no - entrada;
+  let ponta = inicioDaTrilha();
   let alvo = ponta;
   let antes = 0;
   let rodando = false;
+  let estavaNoTopo = scrollY <= 0;
+  let reiniciar = false;
 
   document.documentElement.classList.add("anima");
 
   function desenhar(agora) {
     const dt = Math.min(Math.max(agora - antes, 0), 50);
     antes = agora;
-    ponta += (alvo - ponta) * (1 - Math.exp(-dt / 160));
-    if (alvo - ponta < 0.5) ponta = alvo;
-    for (const li of itens) {
-      const inicio = topo(li) + 12;
-      li.style.setProperty("--trilha", Math.min(Math.max((ponta - inicio) / li.offsetHeight, 0), 1));
-      if (ponta >= inicio) li.classList.add("surgiu");
+    const pontaAnterior = ponta;
+    if (reiniciar) {
+      // Rearma também os primeiros nós que já cabem na tela no topo da página.
+      ponta = inicioDaTrilha();
+      reiniciar = false;
+    } else {
+      ponta += (alvo - ponta) * (1 - Math.exp(-dt / 160));
+      if (Math.abs(alvo - ponta) < 0.5) ponta = alvo;
     }
-    rodando = ponta < alvo;
+    const avancando = ponta > pontaAnterior;
+    // Mede as duas listas antes de atualizar os estilos do quadro.
+    const medidas = trilhas.map((lista) => ({
+      lista,
+      posicao: ponta - topo(lista) - no,
+      itens: [...lista.children].map((li) => ({ li, inicio: li.offsetTop, altura: li.offsetHeight })),
+    }));
+    for (const { lista, posicao, itens } of medidas) {
+      const fim = itens.at(-1).inicio;
+      const percurso = Math.min(Math.max(posicao, -entrada), fim);
+      const pulsoNaTrilha = posicao >= -entrada && posicao < fim;
+      lista.classList.toggle("trilha-em-movimento", pulsoNaTrilha && avancando && ponta < alvo);
+      lista.style.setProperty("--pulso-entrada", `${Math.min(1 + percurso / entrada, 1) * 100}%`);
+      lista.style.setProperty("--pulso-y", `${Math.max(percurso, 0)}px`);
+      for (const { li, inicio, altura } of itens) {
+        const distancia = posicao - inicio;
+        li.style.setProperty("--trilha", Math.min(Math.max(distancia / altura, 0), 1));
+        li.classList.toggle("no-aceso", distancia >= 0);
+        if (distancia >= 0) li.classList.add("surgiu");
+      }
+    }
+    rodando = ponta !== alvo;
     if (rodando) requestAnimationFrame(desenhar);
   }
-  function avancar(ate) {
-    alvo = Math.max(alvo, ate);
+  // A ponta fica a 80% da altura da tela e alcança o fim dela no final da página.
+  function aoRolar() {
+    const noTopo = scrollY <= 0;
+    if (noTopo && !estavaNoTopo) reiniciar = true;
+    estavaNoTopo = noTopo;
+    const resta = document.documentElement.scrollHeight - innerHeight - scrollY;
+    alvo = scrollY + Math.max(innerHeight * 0.8, innerHeight - Math.max(resta, 0));
     if (rodando) return;
     rodando = true;
     antes = performance.now();
     requestAnimationFrame(desenhar);
   }
-  // A ponta fica a 80% da altura da tela e alcança o fim dela no final da página.
-  function aoRolar() {
-    const resta = document.documentElement.scrollHeight - innerHeight - scrollY;
-    avancar(scrollY + Math.max(innerHeight * 0.8, innerHeight - Math.max(resta, 0)));
-  }
   addEventListener("scroll", aoRolar, { passive: true });
   addEventListener("resize", aoRolar);
   // Quem navega pelo teclado não pode parar num botão que ainda não surgiu.
-  for (const li of itens) li.addEventListener("focusin", () => avancar(topo(li) + li.offsetHeight));
+  for (const li of document.querySelectorAll(".trilha > li")) {
+    li.addEventListener("focusin", () => li.classList.add("surgiu"));
+  }
   aoRolar();
 }
 

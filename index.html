@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peças do robô de mesa | Eletrônica do zero</title>
-  <meta name="description" content="A lista de peças do meu robô de mesa com IA e o diário da montagem.">
+  <title>Meu robô de mesa com IA: peças e episódios | Eletrônica do zero</title>
+  <meta name="description" content="Não sei nada de eletrônica e vou montar um robô de mesa com IA. Veja os episódios e a lista de peças.">
   <meta name="theme-color" content="#082e30">
-  <meta property="og:title" content="As peças do meu robô de mesa">
-  <meta property="og:description" content="A lista completa, com links, e o diário da montagem.">
+  <meta property="og:title" content="Este robô vai morar na minha mesa">
+  <meta property="og:description" content="Detalhe: eu não sei nada de eletrônica. Veja os episódios e a lista de peças.">
   <meta property="og:image" content="https://eletronica-do-zero.github.io/fotos/compartilhar.jpg">
   <meta property="og:url" content="https://eletronica-do-zero.github.io/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,8 +28,21 @@
       </div>
       <div class="apresentacao">
         <p class="serie">Eletrônica do zero</p>
-        <h1>As peças do meu robô de mesa</h1>
-        <p>Ele vai ser um assistente de voz com IA. Eu não sei nada de eletrônica e vou montar assim mesmo. Isto é tudo que eu comprei até agora.</p>
+        <h1>Este robô vai morar na minha mesa</h1>
+        <p>Detalhe: eu não sei nada de eletrônica. Vou montar um assistente de voz com IA do zero e mostrar cada etapa em vídeo.</p>
+        <a class="botao ir-lista" href="#lista">Ver a lista de peças</a>
+        <section class="episodio" id="episodio" aria-labelledby="episodio-titulo" hidden>
+          <a class="episodio-capa" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img width="480" height="600" alt=""></a>
+          <div>
+            <p class="serie">Já no ar</p>
+            <h2 id="episodio-titulo"></h2>
+            <a class="botao" target="_blank" rel="noopener">Assistir agora</a>
+          </div>
+          <div class="seguir" id="seguir" hidden>
+            <p></p>
+            <ul></ul>
+          </div>
+        </section>
         <div class="montagem">
           <span id="montagem-rotulo">Montagem</span>
           <strong id="montagem-valor"></strong>
@@ -39,8 +52,9 @@
     </header>
 
     <main>
-      <section aria-labelledby="t-pecas">
+      <section id="lista" aria-labelledby="t-pecas">
         <h2 id="t-pecas">Lista de peças</h2>
+        <p class="entrada">São sete peças, e cada uma faz o papel de uma parte do corpo. Eu ainda não liguei nada, então dá tempo de montar o seu junto comigo.</p>
         <p class="aviso" id="aviso" hidden><strong>Publicidade.</strong> Os botões marcados como “link de afiliado” me rendem uma comissão se você comprar por eles, sem custo extra para você.</p>
         <ol class="trilha" id="pecas"></ol>
       </section>
@@ -50,10 +64,11 @@
         <ol class="trilha diario" id="diario"></ol>
       </section>
 
-      <footer id="redes" hidden>
-        <h2>Acompanhe os episódios</h2>
-        <ul></ul>
-      </footer>
+      <section class="pergunta" id="pergunta" aria-labelledby="t-pergunta" hidden>
+        <h2 id="t-pergunta">O que ele faz primeiro?</h2>
+        <p>Por enquanto ele não sabe fazer nada. Me diz nos comentários qual deve ser a primeira coisa que ele aprende.</p>
+        <a class="botao" target="_blank" rel="noopener">Comentar no episódio</a>
+      </section>
     </main>
   </div>
   <noscript>Ative o JavaScript para ver a lista de peças.</noscript>

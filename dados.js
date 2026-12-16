@@ -14,6 +14,9 @@ const PROJETO = {
   // De 0 a 100. É o "carregando..." do vídeo.
   montagem: 0,
 
+  // Aparece no destaque do começo, logo acima dos botões das redes.
+  convite: "No próximo eu ligo tudo na protoboard. Siga para ver se ele acorda:",
+
   // Cole o endereço completo do perfil. Rede vazia não aparece no site.
   redes: {
     TikTok: "https://www.tiktok.com/@duzeiro7",
@@ -28,7 +31,7 @@ const PECAS = [
     nome: "Tela redonda de 2,1″ (GC9B72, 360×360)",
     foto: "fotos/tela.jpg",
     alt: "Verso azul da tela redonda, com o nome do chip GC9B72 impresso",
-    texto: "É onde os olhos vão aparecer. Os pinos vêm soltos, então precisa soldar.",
+    texto: "É aqui que os olhos vão aparecer. Os pinos vêm soltos, então esta peça precisa de solda.",
     opcao: "",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005012548806421.html",
@@ -39,7 +42,7 @@ const PECAS = [
     nome: "Placa ESP32-S3 N16R8",
     foto: "fotos/esp32.jpg",
     alt: "Placa preta ESP32-S3 com duas entradas USB-C na palma da mão",
-    texto: "Controla todas as outras peças e conecta o robô ao Wi-Fi.",
+    texto: "Manda em tudo: escuta pelo microfone, mexe os olhos e conecta o robô ao Wi-Fi. Esta versão já vem com os pinos soldados.",
     opcao: "N16R8 welding",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005013633322406.html",
@@ -51,7 +54,7 @@ const PECAS = [
     nome: "Microfone INMP441",
     foto: "fotos/microfone.jpg",
     alt: "Microfone redondo minúsculo ao lado de uma barra de pinos amarela",
-    texto: "Capta o que eu falo. Também vem com os pinos soltos para soldar.",
+    texto: "É menor que uma moeda, e é por ele que o robô vai me ouvir. Também vem com os pinos soltos para soldar.",
     opcao: "",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005010798450348.html",
@@ -62,7 +65,7 @@ const PECAS = [
     nome: "Alto-falante 3525, 4 Ω e 3 W",
     foto: "fotos/alto-falante.jpg",
     alt: "Alto-falante retangular branco e preto com fio vermelho e preto",
-    texto: "Por onde ele responde. O anúncio tem vários modelos: o meu é o branco.",
+    texto: "É por aqui que ele vai me responder. O anúncio tem vários modelos: o meu é o branco.",
     opcao: "3525 4ohm 3W-2.0port",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005005699690954.html",
@@ -73,7 +76,7 @@ const PECAS = [
     nome: "Amplificador MAX98357A",
     foto: "fotos/amplificador.jpg",
     alt: "Plaquinha roxa do amplificador com conector verde de parafuso",
-    texto: "Dá força ao som que sai da placa. Para ligar o alto-falante, corte o plugue dele, desencape a ponta dos dois fios e prenda no conector verde: vermelho no + e preto no −.",
+    texto: "O som que sai da placa é fraco demais, e esta plaquinha dá o fôlego. Para ligar o alto-falante, corte o plugue dele, desencape a ponta dos dois fios e prenda no conector verde: vermelho no + e preto no −.",
     opcao: "1Pcs MAX98357-1",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005009601886478.html",
@@ -85,7 +88,7 @@ const PECAS = [
     nome: "Protoboard de 830 furos",
     foto: "fotos/protoboard.jpg",
     alt: "Duas protoboards brancas na mão",
-    texto: "Segura e conecta as peças. Duas lado a lado dão espaço para a placa, que é larga.",
+    texto: "Segura tudo no lugar sem solda, então dá para errar, tirar o fio e tentar de novo. São duas porque a placa é larga.",
     opcao: "830 holes white",
     quantidade: 2,
     link: "https://pt.aliexpress.com/item/1005012141258503.html",
@@ -96,7 +99,7 @@ const PECAS = [
     nome: "Jumpers de 15 cm",
     foto: "fotos/jumpers.jpg",
     alt: "Maços de fios coloridos com pontas pretas",
-    texto: "Os fios que ligam tudo. O kit misto vem com os três tipos de ponta.",
+    texto: "Levam energia e sinal de uma peça para a outra. O kit misto vem com os três tipos de ponta.",
     opcao: "3Kinds 120Pin, 15cm",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005007791959958.html",
@@ -107,18 +110,20 @@ const PECAS = [
 
 // A novidade mais recente vem primeiro.
 // "video" é opcional: cole o endereço do episódio para aparecer o link.
+// O episódio mais recente com "video" e "capa" vira o destaque do começo do site.
 const DIARIO = [
   {
     quando: "A seguir",
     titulo: "Montar na protoboard",
-    texto: "Primeiro eu soldo os pinos da tela e do microfone. Depois ligo tudo e vejo se acorda.",
+    texto: "Primeiro eu soldo os pinos da tela e do microfone. Depois ligo tudo e descubro se ele acorda.",
     video: "",
     futuro: true,
   },
   {
     quando: "Dezembro de 2026",
     titulo: "Episódio 1: as peças chegaram",
-    texto: "Mostrei cada peça na mesa. Por enquanto, nada está ligado em nada.",
+    texto: "Mostrei cada peça na mesa e uma prévia dos olhos dele. Ligado de verdade? Ainda não.",
     video: "https://www.instagram.com/reel/Dg-ygv_RSSB/",
+    capa: "fotos/ep1.jpg",
   },
 ];
