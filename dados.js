@@ -7,7 +7,7 @@
   aviso de publicidade aparece sozinho. Com "afiliado" vazio, vale o "link".
 
   "comprado" só existe quando o anúncio do site não é o mesmo em que eu comprei
-  a peça. Guarda o endereço original e faz aparecer o aviso de equivalente.
+  a peça. Guarda o endereço original e não aparece na página.
 */
 
 const PROJETO = {
@@ -16,9 +16,9 @@ const PROJETO = {
 
   // Cole o endereço completo do perfil. Rede vazia não aparece no site.
   redes: {
-    TikTok: "",
-    Instagram: "",
-    YouTube: "",
+    TikTok: "https://www.tiktok.com/@duzeiro7",
+    Instagram: "https://www.instagram.com/edu7.code/",
+    YouTube: "https://www.youtube.com/@Edu7Code",
   },
 };
 
@@ -73,7 +73,7 @@ const PECAS = [
     nome: "Amplificador MAX98357A",
     foto: "fotos/amplificador.jpg",
     alt: "Plaquinha roxa do amplificador com conector verde de parafuso",
-    texto: "Dá força ao som. Fica entre a placa e o alto-falante, que não funciona direto nela.",
+    texto: "Dá força ao som que sai da placa. Para ligar o alto-falante, corte o plugue dele, desencape a ponta dos dois fios e prenda no conector verde: vermelho no + e preto no −.",
     opcao: "1Pcs MAX98357-1",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005009601886478.html",
@@ -119,6 +119,6 @@ const DIARIO = [
     quando: "Dezembro de 2026",
     titulo: "Episódio 1: as peças chegaram",
     texto: "Mostrei cada peça na mesa. Por enquanto, nada está ligado em nada.",
-    video: "",
+    video: "https://www.instagram.com/reel/Dg-ygv_RSSB/",
   },
 ];

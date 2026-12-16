@@ -70,6 +70,18 @@ section + section, footer { margin-top: 3.5rem; }
 }
 .trilha > li:last-child { padding-bottom: 0; }
 
+/* Surgimento na rolagem: app.js liga a classe "anima" e controla --trilha. */
+.anima .trilha > li::before { transform: scaleY(var(--trilha, 0)); transform-origin: top; }
+.anima .trilha > li::after { transform: scale(0); transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.anima .trilha > li > * {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .55s ease-out, transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+.anima .trilha > li > :nth-child(2) { transition-delay: .08s; }
+.anima .trilha > li > :nth-child(n + 3) { transition-delay: .16s; }
+.anima .trilha > .surgiu::after, .anima .trilha > .surgiu > * { opacity: 1; transform: none; }
+@media print { .anima .trilha > li::before, .anima .trilha > li::after, .anima .trilha > li > * { opacity: 1; transform: none; } }
+
 .peca { display: grid; grid-template-columns: 104px 1fr; gap: 0 1rem; }
 .peca-foto {
   grid-row: span 2; align-self: start;

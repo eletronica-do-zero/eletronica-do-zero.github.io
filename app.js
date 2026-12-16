@@ -27,7 +27,6 @@ for (const p of PECAS) {
       el("div", { className: "peca-resto" },
         el("p", { textContent: p.texto }),
         p.opcao && el("p", { className: "opcao" }, "No anúncio, escolha ", el("b", { textContent: p.opcao })),
-        p.comprado && el("p", { className: "opcao", textContent: "É uma peça equivalente à que eu uso, de outro vendedor." }),
         botao,
         p.afiliado && el("span", { className: "marca-afiliado", textContent: "link de afiliado" }),
       ),
@@ -60,6 +59,50 @@ $("#redes").hidden = !redes.length && !local;
 for (const [nome, url] of redes) $("#redes ul").append(el("li", {}, linkExterno(url, nome)));
 if (!redes.length && local) {
   $("#redes ul").append(el("li", { className: "lembrete", textContent: "Só você vê isto: preencha “redes” em dados.js para seus perfis aparecerem aqui." }));
+}
+
+// A trilha de cobre cresce com a rolagem e cada item surge quando ela chega nele.
+// "ponta" é até onde a trilha já foi desenhada, em pixels a partir do topo da página.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const itens = [...document.querySelectorAll(".trilha > li")];
+  const topo = (li) => li.getBoundingClientRect().top + scrollY;
+  let ponta = topo(itens[0]);
+  let alvo = ponta;
+  let antes = 0;
+  let rodando = false;
+
+  document.documentElement.classList.add("anima");
+
+  function desenhar(agora) {
+    const dt = Math.min(Math.max(agora - antes, 0), 50);
+    antes = agora;
+    ponta += (alvo - ponta) * (1 - Math.exp(-dt / 160));
+    if (alvo - ponta < 0.5) ponta = alvo;
+    for (const li of itens) {
+      const inicio = topo(li) + 12;
+      li.style.setProperty("--trilha", Math.min(Math.max((ponta - inicio) / li.offsetHeight, 0), 1));
+      if (ponta >= inicio) li.classList.add("surgiu");
+    }
+    rodando = ponta < alvo;
+    if (rodando) requestAnimationFrame(desenhar);
+  }
+  function avancar(ate) {
+    alvo = Math.max(alvo, ate);
+    if (rodando) return;
+    rodando = true;
+    antes = performance.now();
+    requestAnimationFrame(desenhar);
+  }
+  // A ponta fica a 80% da altura da tela e alcança o fim dela no final da página.
+  function aoRolar() {
+    const resta = document.documentElement.scrollHeight - innerHeight - scrollY;
+    avancar(scrollY + Math.max(innerHeight * 0.8, innerHeight - Math.max(resta, 0)));
+  }
+  addEventListener("scroll", aoRolar, { passive: true });
+  addEventListener("resize", aoRolar);
+  // Quem navega pelo teclado não pode parar num botão que ainda não surgiu.
+  for (const li of itens) li.addEventListener("focusin", () => avancar(topo(li) + li.offsetHeight));
+  aoRolar();
 }
 
 // Os olhos acompanham o ponteiro ou o toque.
