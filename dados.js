@@ -43,10 +43,10 @@ const PECAS = [
     foto: "fotos/esp32.jpg",
     alt: "Placa preta ESP32-S3 com duas entradas USB-C na palma da mão",
     texto: "Manda em tudo: escuta pelo microfone, mexe os olhos e conecta o robô ao Wi-Fi. Esta versão já vem com os pinos soldados.",
-    opcao: "N16R8 welding",
+    opcao: "N16R8 Soldered",
     quantidade: 1,
-    link: "https://pt.aliexpress.com/item/1005013633322406.html",
-    afiliado: "https://s.click.aliexpress.com/e/_c4FAIyzL",
+    link: "https://pt.aliexpress.com/item/1005007010345446.html",
+    afiliado: "https://s.click.aliexpress.com/e/_c36lEzW5",
     comprado: "https://pt.aliexpress.com/item/1005009330328373.html",
   },
   {
