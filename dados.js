@@ -99,7 +99,7 @@ const PECAS = [
     nome: "Jumpers de 15 cm",
     foto: "fotos/jumpers.jpg",
     alt: "Maços de fios coloridos com pontas pretas",
-    texto: "Levam energia e sinal de uma peça para a outra. O kit misto vem com os três tipos de ponta.",
+    texto: "Levam energia e sinal de uma peça para a outra. O robô usa 14 macho–macho e 8 macho–fêmea. O kit misto traz os dois, e ainda sobra.",
     opcao: "3Kinds 120Pin, 15cm",
     quantidade: 1,
     link: "https://pt.aliexpress.com/item/1005007791959958.html",
